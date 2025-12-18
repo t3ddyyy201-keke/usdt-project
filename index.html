@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Mua / Bán USDT</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: url('./usdt.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+        }
+        .overlay {
+            background-color: rgba(0, 0, 0, 0.6); /* lớp phủ tối để dễ đọc chữ */
+            padding: 40px;
+            max-width: 500px;
+            margin: auto;
+            margin-top: 60px;
+            border-radius: 12px;
+        }
+        label, select, input, button {
+            display: block;
+            width: 100%;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+        input, select {
+            padding: 8px;
+            border-radius: 6px;
+            border: none;
+        }
+        button {
+            background-color: #3ab7ff;
+            color: white;
+            font-weight: bold;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #5cf0a0;
+        }
+        #ketQua {
+            font-weight: bold;
+            font-size: 18px;
+            margin-top: 10px;
+            color: #75ffce;
+        }
+    </style>
+</head>
+<body>
+
+<div class="overlay">
+    <h2>Trang Mua và Bán USDT 24/7</h2>
+
+    <!-- Chọn loại giao dịch -->
+    <label>Mời Quý Khách Chọn:</label>
+    <select id="hanhDong">
+        <option value="mua">Mua USDT</option>
+        <option value="ban">Bán USDT</option>
+    </select>
+
+    <!-- Nhập số USDT -->
+    <label>Nhập số USDT:</label>
+    <input type="number" id="soUSDT" placeholder="Nhập số lượng USDT">
+
+    <!-- Nhập tỉ giá -->
+    <label>Nhập tỉ giá (VNĐ / 1 USDT):</label>
+    <input type="number" id="tiGia" value="27225">
+
+    <!-- Nút tính -->
+    <button onclick="tinhTien()">Tính tiền</button>
+
+    <!-- Kết quả -->
+    <p id="ketQua"></p>
+</div>
+
+<script>
+function tinhTien() {
+    let hanhDong = document.getElementById("hanhDong").value;
+    let soUSDT = Number(document.getElementById("soUSDT").value);
+    let tiGia = Number(document.getElementById("tiGia").value);
+    let ketQua = document.getElementById("ketQua");
+
+    if (soUSDT <= 0) {
+        ketQua.innerHTML = "Vui lòng nhập số USDT hợp lệ!";
+        return;
+    }
+
+    let tong = soUSDT * tiGia;
+
+    if (hanhDong === "mua") {
+        ketQua.innerHTML = "Bạn cần trả: " + tong.toLocaleString() + " VNĐ";
+    } else {
+        ketQua.innerHTML = "Bạn sẽ nhận được: " + tong.toLocaleString() + " VNĐ";
+    }
+} 
+</script>
+
+</body>
+</html>
